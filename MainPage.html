@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>داشبورد مدیریت</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      direction: rtl;
+      background: #f5f7fa;
+      color: #222;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0; right: 0; left: 0;
+      height: 60px;
+      background: #004d7a;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      z-index: 1001;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    header .menu-toggle {
+      cursor: pointer;
+      font-size: 24px;
+      margin-left: 15px;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    header .menu-toggle:hover {
+      color: #94d2bd;
+    }
+
+    header h1 {
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .container {
+      display: flex;
+      flex-grow: 1;
+      padding-top: 60px;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    nav.sidebar {
+      width: 250px;
+      background: #004d7a;
+      color: #fff;
+      transition: width 0.3s ease;
+      overflow: hidden;
+      box-shadow: 1px 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav.sidebar.closed {
+      width: 70px;
+    }
+
+    nav.sidebar ul {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    nav.sidebar ul li a {
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    nav.sidebar ul li a:hover {
+      background-color: #0a9396;
+    }
+
+    nav.sidebar ul li a i {
+      font-size: 20px;
+      margin-left: 15px;
+      min-width: 25px;
+      text-align: center;
+    }
+
+    nav.sidebar ul li a span {
+      flex-grow: 1;
+      font-weight: 600;
+      font-size: 1rem;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    nav.sidebar.closed ul li a span {
+      opacity: 0;
+    }
+
+    main.content {
+      flex-grow: 1;
+      background: white;
+      padding: 25px 30px;
+      overflow-y: auto;
+    }
+
+    main.content h2 {
+      margin-bottom: 20px;
+      color: #005f73;
+    }
+
+    .time-box {
+      background-color: #e0f7fa;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-right: 5px solid #0077b6;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .message-box {
+      background-color: #fefae0;
+      padding: 15px;
+      border-right: 5px solid #f77f00;
+      border-radius: 8px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+ @media (max-width: 900px) {
+  nav.sidebar {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    height: calc(100% - 60px);
+    z-index: 1002;
+    transform: translateX(100%);
+    width: 250px;
+    transition: transform 0.3s ease;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+  }
+
+  nav.sidebar.open {
+    transform: translateX(0);
+  }
+
+  nav.sidebar.closed {
+    width: 250px;
+  }
+
+  main.content {
+    padding: 10px 15px;
+  }
+
+  main.content h2 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+
+  .time-box,
+  .message-box {
+    padding: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .time-box ul li,
+  .message-box p {
+    font-size: 0.9rem;
+  }
+
+  #clock {
+    font-size: 1rem;
+  }
+
+  #date {
+    font-size: 0.9rem;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  nav.sidebar ul li a span {
+    font-size: 0.9rem;
+  }
+}
+
+    
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="menu-toggle" id="menuToggle" title="باز و بسته کردن منوی کناری">
+    <i class="fas fa-bars"></i>
+  </div>
+  <h1>داشبورد مدیریت</h1>
+</header>
+
+<div class="container">
+  <nav class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="FaceDetection.html"><i class="fas fa-user-check"></i><span>تشخیص چهره</span></a></li>
+      <li><a href="setting.html"><i class="fas fa-cog"></i><span>تنظیمات دستگاه</span></a></li>
+      <li><a href="AttendanceLogs.html"><i class="fas fa-chart-line"></i><span>گزارش نتایج</span></a></li>
+      <li><a href="EmployeeIdentity.html"><i class="fas fa-user-plus"></i><span>تعریف فرد جدید</span></a></li>
+      <li><a href="EmployeeIdentity.html"><i class="fas fa-edit"></i><span>ویرایش</span></a></li>
+      <li><a href="profile.html"><i class="fas fa-user-circle"></i><span>پروفایل</span></a></li>
+    </ul>
+  </nav>
+  </div>
+  
+
+  <main class="content" >
+<br>
+<br>
+    
+<div id="clock" style="font-size: large;color: #004d7a;">در حال بارگذاری ساعت...</div>
+  <div id="date" style="font-weight: 100;">در حال بارگذاری تاریخ...</div>
+  <br>
+  <br>
+  <h2>خوش آمدید به سامانه احراز هویت</h2>
+
+  <div class="time-box">
+    <strong>وضعیت سامانه:</strong> فعال و در حال اجرا
+  </div>
+
+  <div class="message-box">
+    <p>در این سامانه می‌توانید افراد را از طریق تشخیص چهره شناسایی کرده و گزارش‌های حضور و غیاب را مشاهده نمایید.</p>
+    <p>برای شروع از منوی کناری گزینه مورد نظر را انتخاب کنید.</p>
+  </div>
+
+  <div class="time-box">
+    <strong>آمار کلی:</strong>
+    <ul style="margin-top: 10px; list-style: disc inside; line-height: 1.8;">
+      <li>تعداد چهره‌های ثبت‌شده: ۲۴۳ نفر</li>
+      <li>آخرین ثبت موفق: ۱۴۰۴/۰۳/۱۶ - ساعت ۰۹:۴۵:۳۰</li>
+      <li>تعداد خطاهای اخیر: ۳ مورد</li>
+    </ul>
+  </div>
+
+  <div class="message-box">
+    <strong>نکات امنیتی:</strong>
+    <p>لطفاً اطمینان حاصل کنید که دوربین به درستی نصب شده و نور محیط مناسب باشد تا دقت شناسایی افزایش یابد.</p>
+  </div>
+</main>
+
+<nav class="sidebar closed" id="sidebar"></nav>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const sidebar = document.getElementById('sidebar');
+
+  menuToggle.addEventListener('click', () => {
+    // اگر صفحه کمتر از 900 پیکسل بود، toggle کلاس open
+    if (window.innerWidth <= 900) {
+      sidebar.classList.toggle('open');
+    } else {
+      // در دسکتاپ toggle کلاس closed
+      sidebar.classList.toggle('closed');
+    }
+  });
+
+  // بستن خودکار منو در حالت موبایل هنگام بارگذاری
+  window.addEventListener('load', () => {
+    if (window.innerWidth <= 900) {
+      sidebar.classList.remove('open');
+    } else {
+      sidebar.classList.add('closed');
+    }
+  });
+
+  // واکنش به تغییر اندازه صفحه
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 900) {
+      sidebar.classList.remove('closed');
+    } else {
+      sidebar.classList.remove('open');
+      sidebar.classList.add('closed');
+    }
+  });
+</script>
+
+
+  <script>
+    function updateClockAndDate() {
+      const now = new Date();
+
+      // ساعت
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = h+":"+ m +":"+s;
+      
+
+      // تاریخ شمسی
+      const faDate = new Intl.DateTimeFormat('fa-IR', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }).format(now);
+
+      document.getElementById('date').textContent ="امروز :"+faDate;
+    }
+
+    setInterval(updateClockAndDate, 1000);
+    updateClockAndDate();
+  </script>
+
+  
+
+</body>
+</html>
+
+
+</body>
+</html>

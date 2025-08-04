@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>Stand By...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #eef3f8;
+      color: #004d7a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      animation: blink 1.5s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .clock {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .date {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+    }
+
+    .message-box {
+      font-size: 1.5rem;
+      padding: 15px 25px;
+      border: 2px dashed #004d7a;
+      border-radius: 12px;
+      max-width: 80%;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #004d7a;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #004d7a;
+      border-top: 5px solid transparent;
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="spinner"></div>
+
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date" id="date">--/--/----</div>
+
+  <div class="message-box" id="message">در حال آماده‌سازی...</div>
+  <div class="countdown" id="countdown">انتقال در 10 ثانیه...</div>
+
+  <script>
+    // نمایش ساعت و تاریخ شمسی
+    function updateDateTime() {
+      const now = new Date();
+      const time = now.toLocaleTimeString('fa-IR', { hour12: false });
+      const date = now.toLocaleDateString('fa-IR');
+      document.getElementById("clock").textContent = time;
+      document.getElementById("date").textContent = date;
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // پیام‌های متغیر
+    const messages = [
+      "سلام! خوش آمدید.",
+      "پیام روز: با انگیزه شروع کن، با قدرت ادامه بده!"
+    ];
+    let msgIndex = 0;
+
+    function updateMessage() {
+      document.getElementById("message").textContent = messages[msgIndex];
+      msgIndex = (msgIndex + 1) % messages.length;
+    }
+
+    setInterval(updateMessage, 5000);
+    updateMessage();
+
+    // شمارش معکوس و انتقال خودکار
+    let secondsLeft = 10;
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+      countdownElement.textContent = `انتقال در ${secondsLeft} ثانیه...`;
+      if (secondsLeft === 0) {
+        clearInterval(countdownTimer);
+        window.location.href = "MainPage.html"; // ← آدرس صفحه مقصد
+      }
+      secondsLeft--;
+    }
+
+    const countdownTimer = setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>

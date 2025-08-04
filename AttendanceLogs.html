@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <title>گزارش تردد - Attendance Logs</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            direction: rtl;
+            padding: 20px;
+            background-color: #f7f9fc;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            margin-left: 10px;
+        }
+        input[type="date"] {
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        th {
+            background: #007acc;
+            color: white;
+        }
+        tfoot td {
+            font-weight: bold;
+            background: #e6f0ff;
+        }
+        .chart-container {
+            width: 80%;
+            margin: 0 auto 50px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>گزارش تردد (Attendance Logs)
+    <br>
+    <a href="MainPage.html" style="color: #0e0101; font-size: small; text-decoration: none;">صفحه اصلی</a>
+</h1>
+<div>
+    <label for="fromDate">از تاریخ:</label>
+    <input type="date" id="fromDate" />
+    <label for="toDate">تا تاریخ:</label>
+    <input type="date" id="toDate" />
+    <button onclick="filterData()">نمایش گزارش</button>
+</div>
+
+<table id="attendanceTable">
+    <thead>
+        <tr>
+            <th>نام کارمند</th>
+            <th>شناسه</th>
+            <th>نقش</th>
+            <th>شیفت</th>
+            <th>تاریخ</th>
+            <th>ساعت ورود</th>
+            <th>ساعت خروج</th>
+            <th>کل کارکرد (ساعت)</th>
+            <th>کسر کار (ساعت)</th>
+            <th>اضافه کار (ساعت)</th>
+            <th>تاخیر ورود (دقیقه)</th>
+            <th>تعجیل خروج (دقیقه)</th>
+            <th>شب کاری (ساعت)</th>
+            <th>تعطیل کاری (ساعت)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- داده‌ها اینجا بارگذاری می‌شود -->
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="7">جمع کل</td>
+            <td id="sumWork">0</td>
+            <td id="sumMiss">0</td>
+            <td id="sumOvertime">0</td>
+            <td id="sumLate">0</td>
+            <td id="sumEarly">0</td>
+            <td id="sumNight">0</td>
+            <td id="sumHoliday">0</td>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="chart-container">
+    <canvas id="attendanceChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // داده نمونه (فرضی) - در پروژه واقعی این داده‌ها از سرور یا فایل اکسل بارگذاری می‌شوند
+    const attendanceData = [
+        {name: "علی رضایی", id: "1001", role: "کارمند", shift: "صبح", date: "2025-05-25", in: "08:05", out: "17:10", workHours: 8, missHours: 0, overtime: 1, lateMinutes: 5, earlyLeaveMinutes: 0, nightHours: 0, holidayHours: 0},
+        {name: "علی رضایی", id: "1001", role: "کارمند", shift: "صبح", date: "2025-05-26", in: "08:20", out: "16:55", workHours: 7.5, missHours: 0.5, overtime: 0, lateMinutes: 20, earlyLeaveMinutes: 5, nightHours: 0, holidayHours: 0},
+        {name: "مریم احمدی", id: "1002", role: "مسئول دفتر", shift: "عصر", date: "2025-05-25", in: "14:00", out: "22:00", workHours: 8, missHours: 0, overtime: 0, lateMinutes: 0, earlyLeaveMinutes: 0, nightHours: 3, holidayHours: 0},
+        {name: "مریم احمدی", id: "1002", role: "مسئول دفتر", shift: "عصر", date: "2025-05-26", in: "14:15", out: "22:00", workHours: 7.75, missHours: 0.25, overtime: 0, lateMinutes: 15, earlyLeaveMinutes: 0, nightHours: 3, holidayHours: 0},
+        {name: "رضا کریمی", id: "1003", role: "ادمین", shift: "شب", date: "2025-05-25", in: "22:00", out: "06:00", workHours: 8, missHours: 0, overtime: 0, lateMinutes: 0, earlyLeaveMinutes: 0, nightHours: 8, holidayHours: 0},
+        //... داده‌های بیشتر ...
+    ];
+
+    function filterData() {
+        const fromDate = document.getElementById('fromDate').value;
+        const toDate = document.getElementById('toDate').value;
+        let filtered = attendanceData;
+
+        if(fromDate) filtered = filtered.filter(r => r.date >= fromDate);
+        if(toDate) filtered = filtered.filter(r => r.date <= toDate);
+
+        renderTable(filtered);
+        renderChart(filtered);
+    }
+
+    function renderTable(data) {
+        const tbody = document.querySelector("#attendanceTable tbody");
+        tbody.innerHTML = "";
+
+        // آمار جمع کل
+        let sum = {
+            workHours: 0,
+            missHours: 0,
+            overtime: 0,
+            lateMinutes: 0,
+            earlyLeaveMinutes: 0,
+            nightHours: 0,
+            holidayHours: 0
+        };
+
+        // مرتب‌سازی بر اساس نام و تاریخ
+        data.sort((a,b) => {
+            if (a.name === b.name) return a.date.localeCompare(b.date);
+            return a.name.localeCompare(b.name);
+        });
+
+        // گروه‌بندی بر اساس فرد
+        let currentName = null;
+        let groupSum = {...sum};
+        for(let i=0; i<data.length; i++) {
+            const r = data[i];
+
+            if(currentName !== r.name && currentName !== null) {
+                // ردیف جمع برای فرد قبلی
+                tbody.innerHTML += `<tr style="background:#f0f8ff; font-weight:bold;">
+                    <td colspan="7">جمع ${currentName}</td>
+                    <td>${groupSum.workHours.toFixed(2)}</td>
+                    <td>${groupSum.missHours.toFixed(2)}</td>
+                    <td>${groupSum.overtime.toFixed(2)}</td>
+                    <td>${groupSum.lateMinutes}</td>
+                    <td>${groupSum.earlyLeaveMinutes}</td>
+                    <td>${groupSum.nightHours.toFixed(2)}</td>
+                    <td>${groupSum.holidayHours.toFixed(2)}</td>
+                </tr>`;
+                groupSum = {...sum};
+            }
+
+            tbody.innerHTML += `<tr>
+                <td>${r.name}</td>
+                <td>${r.id}</td>
+                <td>${r.role}</td>
+                <td>${r.shift}</td>
+                <td>${r.date}</td>
+                <td>${r.in}</td>
+                <td>${r.out}</td>
+                <td>${r.workHours}</td>
+                <td>${r.missHours}</td>
+                <td>${r.overtime}</td>
+                <td>${r.lateMinutes}</td>
+                <td>${r.earlyLeaveMinutes}</td>
+                <td>${r.nightHours}</td>
+                <td>${r.holidayHours}</td>
+            </tr>`;
+
+            // جمع مقادیر گروهی
+            groupSum.workHours += r.workHours;
+            groupSum.missHours += r.missHours;
+            groupSum.overtime += r.overtime;
+            groupSum.lateMinutes += r.lateMinutes;
+            groupSum.earlyLeaveMinutes += r.earlyLeaveMinutes;
+            groupSum.nightHours += r.nightHours;
+            groupSum.holidayHours += r.holidayHours;
+
+            currentName = r.name;
+        }
+
+        // ردیف جمع برای آخرین فرد
+        if(currentName !== null){
+            tbody.innerHTML += `<tr style="background:#f0f8ff; font-weight:bold;">
+                <td colspan="7">جمع ${currentName}</td>
+                <td>${groupSum.workHours.toFixed(2)}</td>
+                <td>${groupSum.missHours.toFixed(2)}</td>
+                <td>${groupSum.overtime.toFixed(2)}</td>
+                <td>${groupSum.lateMinutes}</td>
+                <td>${groupSum.earlyLeaveMinutes}</td>
+                <td>${groupSum.nightHours.toFixed(2)}</td>
+                <td>${groupSum.holidayHours.toFixed(2)}</td>
+            </tr>`;
+        }
+
+        // جمع کل کل افراد
+        const total = data.reduce((acc, r) => {
+            acc.workHours += r.workHours;
+            acc.missHours += r.missHours;
+            acc.overtime += r.overtime;
+            acc.lateMinutes += r.lateMinutes;
+            acc.earlyLeaveMinutes += r.earlyLeaveMinutes;
+            acc.nightHours += r.nightHours;
+            acc.holidayHours += r.holidayHours;
+            return acc;
+        }, {...sum});
+
+        document.getElementById('sumWork').innerText = total.workHours.toFixed(2);
+        document.getElementById('sumMiss').innerText = total.missHours.toFixed(2);
+        document.getElementById('sumOvertime').innerText = total.overtime.toFixed(2);
+        document.getElementById('sumLate').innerText = total.lateMinutes;
+        document.getElementById('sumEarly').innerText = total.earlyLeaveMinutes;
+        document.getElementById('sumNight').innerText = total.nightHours.toFixed(2);
+        document.getElementById('sumHoliday').innerText = total.holidayHours.toFixed(2);
+    }
+
+    function renderChart(data) {
+        // داده‌ها رو به تفکیک افراد جمع می‌کنیم
+        const summary = {};
+        data.forEach(r => {
+            if(!summary[r.name]) {
+                summary[r.name] = {
+                    workHours: 0,
+                    missHours: 0,
+                    overtime: 0,
+                    lateMinutes: 0,
+                    earlyLeaveMinutes: 0,
+                    nightHours: 0,
+                    holidayHours: 0
+                };
+            }
+            summary[r.name].workHours += r.workHours;
+            summary[r.name].missHours += r.missHours;
+            summary[r.name].overtime += r.overtime;
+            summary[r.name].lateMinutes += r.lateMinutes;
+            summary[r.name].earlyLeaveMinutes += r.earlyLeaveMinutes;
+            summary[r.name].nightHours += r.nightHours;
+            summary[r.name].holidayHours += r.holidayHours;
+        });
+
+        const labels = Object.keys(summary);
+        const workHoursData = labels.map(n => summary[n].workHours);
+        const overtimeData = labels.map(n => summary[n].overtime);
+        const missHoursData = labels.map(n => summary[n].missHours);
+
+        if(window.myChart) window.myChart.destroy();
+
+        const ctx = document.getElementById('attendanceChart').getContext('2d');
+        window.myChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [
+                    {
+                        label: 'کارکرد (ساعت)',
+                        data: workHoursData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)'
+                    },
+                    {
+                        label: 'اضافه کار (ساعت)',
+                        data: overtimeData,
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)'
+                    },
+                    {
+                        label: 'کسر کار (ساعت)',
+                        data: missHoursData,
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'ساعت'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'نمودار آمار تردد افراد'
+                    }
+                }
+            }
+        });
+    }
+
+    // بارگذاری اولیه با همه داده‌ها
+    filterData();
+</script>
+
+</body>
+</html>

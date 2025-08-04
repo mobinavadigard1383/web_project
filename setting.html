@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات دستگاه</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', sans-serif;
+      direction: rtl;
+      background-color: #eef3f8;
+      color: #333;
+    }
+    header {
+      background-color: #004d7a;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 2rem;
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    label {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    select {
+      padding: 0.6rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      min-width: 200px;
+    }
+    .panel {
+      display: none;
+      margin-top: 2rem;
+    }
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section h2 {
+      font-size: 1.2rem;
+      color: #004d7a;
+      border-bottom: 2px solid #004d7a;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .buttons button {
+      padding: 0.6rem 1.2rem;
+      background-color: #004d7a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .buttons button:hover {
+      background-color: #006699;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .modal-content h3 {
+      margin-top: 0;
+    }
+    .close-modal {
+      background: red;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      float: left;
+    }
+  </style>
+</head>
+<body>
+  <header>تنظیمات دستگاه
+    <br>
+    <a href="MainPage.html" style="color: #ccc; font-size: small; text-decoration: none;">صفحه اصلی</a>
+  </header>
+  <div class="container">
+    <div class="form-group">
+      <label for="role">نقش خود را انتخاب کنید:</label>
+      <select id="role">
+        <option value="">انتخاب کنید...</option>
+        <option value="admin">ادمین</option>
+        <option value="unit">مسئول واحد</option>
+        <option value="transfer">مسئول انتقال داده</option>
+      </select>
+    </div>
+
+    <!-- پنل‌های نقش‌ها -->
+    <div id="admin" class="panel">
+      <div class="section">
+        <h2>مدیریت کاربران</h2>
+        <div class="buttons">
+          <button onclick="openModal('تعریف کاربر جدید')">تعریف کاربر جدید</button>
+          <button onclick="openModal('حذف/ویرایش کاربر')">حذف/ویرایش کاربر</button>
+          <button onclick="openModal('فعالسازی/غیرفعالسازی دسترسی')">فعالسازی/غیرفعالسازی دسترسی</button>
+          <button onclick="openModal('اصلاح تصویر و اطلاعات فردی')">اصلاح تصویر و اطلاعات فردی</button>
+          <button onclick="openModal('اصلاح شیفت')">اصلاح شیفت</button>
+          <button onclick="openModal('تعریف نقش مسئول انتقال داده')">تعریف نقش مسئول انتقال داده</button>
+          <button onclick="openModal('تغییر رمز عبور مسئول انتقال داده')">تغییر رمز عبور مسئول انتقال داده</button>
+          <button onclick="openModal('اصلاح ساعت تردد')">اصلاح ساعت تردد</button>
+
+        </div>
+      </div>
+      <div class="section">
+        <h2>تنظیمات سیستم</h2>
+        <div class="buttons">
+          <button onclick="openModal('تنظیم ساعت و تاریخ')">تنظیم ساعت و تاریخ</button>
+          <button onclick="openModal('حذف اطلاعات سیستم')">حذف اطلاعات سیستم</button>
+          <button onclick="openModal('مشاهده لاگ‌ها')">مشاهده لاگ‌ها</button>
+          <button onclick="openModal('تصاویر افراد ناشناس')">تصاویر افراد ناشناس</button>
+        </div>
+      </div>
+      <div class="section">
+        <h2>تنظیمات پیشرفته</h2>
+        <div class="buttons">
+          <button onclick="openModal('سابقه ترددها')">سابقه ترددها</button>
+          <button onclick="openModal('تنظیم شیفت، تقویم و تعطیلات')">تنظیم شیفت، تقویم و تعطیلات</button>
+          <button onclick="openModal('تنظیم تعداد اصلاح ساعت')">تنظیم تعداد اصلاح ساعت</button>
+          <button onclick="openModal('تنظیمات شبکه (IP/WiFi)')">تنظیمات شبکه (IP/WiFi)</button>
+          <button onclick="openModal('نوع ثبت داده افراد جدید')">نوع ثبت داده افراد جدید</button>
+          <button onclick="openModal('تغییر رمز عبور')">تغییر رمز عبور</button>
+          <button onclick="openModal('انتقال داده')">انتقال داده</button>
+          <button onclick="openModal('ایمپورت افراد جدید از فایل')">ایمپورت افراد جدید از فایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="unit" class="panel">
+      <div class="section">
+        <h2>مدیریت کاربران</h2>
+        <div class="buttons">
+          <button onclick="openModal('تعریف کاربر جدید')">تعریف کاربر جدید</button>
+          <button onclick="openModal('حذف/ویرایش کاربر')">حذف/ویرایش کاربر</button>
+          <button onclick="openModal('فعالسازی/غیرفعالسازی دسترسی')">فعالسازی/غیرفعالسازی دسترسی</button>
+          <button onclick="openModal('اصلاح تصویر و اطلاعات فردی')">اصلاح تصویر و اطلاعات فردی</button>
+          <button onclick="openModal('اصلاح شیفت')">اصلاح شیفت</button>
+          <button onclick="openModal('تعریف نقش مسئول انتقال داده')">تعریف نقش مسئول انتقال داده</button>
+          <button onclick="openModal('تغییر رمز عبور مسئول انتقال داده')">تغییر رمز عبور مسئول انتقال داده</button>
+          <button onclick="openModal('اصلاح ساعت تردد')">اصلاح ساعت تردد</button>
+        </div>
+      </div>
+      <div class="section">
+        <h2>تنظیمات</h2>
+        <div class="buttons">
+          <button onclick="openModal('تغییر رمز عبور')">تغییر رمز عبور</button>
+          <button onclick="openModal('انتقال داده')">انتقال داده</button>
+          <button onclick="openModal('ایمپورت افراد جدید از فایل')">ایمپورت افراد جدید از فایل</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="transfer" class="panel">
+      <div class="section">
+        <h2>عملیات داده</h2>
+        <div class="buttons">
+          <button onclick="openModal('تغییر رمز عبور')">تغییر رمز عبور</button>
+          <button onclick="openModal('انتقال داده')">انتقال داده</button>
+          <button onclick="openModal('ایمپورت افراد جدید از فایل')">ایمپورت افراد جدید از فایل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">بستن</button>
+      <h3 id="modal-title"></h3>
+      <p>در این بخش می‌توانید تنظیمات مربوط به این گزینه را انجام دهید.</p>
+    </div>
+  </div>
+
+  <script>
+    const roleSelect = document.getElementById("role");
+    const panels = document.querySelectorAll(".panel");
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalContent = document.querySelector(".modal-content");
+  
+    // محتواهای اختصاصی برای هر دکمه
+    const modalData = {
+      "تعریف کاربر جدید": `
+            <form id="newUserForm" onsubmit="saveNewUser(event)">
+        <label for="fullname">نام و نام خانوادگی:</label><br>
+        <input type="text" id="fullname" name="fullname" placeholder="مثلاً علی رضایی" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+        <label for="username">نام کاربری:</label><br>
+        <input type="text" id="username" name="username" placeholder="username" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+        <label for="password">رمز عبور:</label><br>
+        <input type="password" id="password" name="password" placeholder="••••••••" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+        <label for="roleSelect">نقش کاربر:</label><br>
+        <select id="roleSelect" name="role" required style="width: 100%; padding: 0.5rem; margin-bottom: 1.5rem;">
+            <option value="">انتخاب نقش</option>
+            <option value="ادمین">ادمین</option>
+            <option value="مسئول واحد">مسئول واحد</option>
+            <option value="مسئول انتقال داده">مسئول انتقال داده</option>
+        </select><br>
+
+        <button type="submit" style="background-color: green; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer;">
+            ذخیره
+        </button>
+        </form>
+
+      `,
+      "حذف/ویرایش کاربر": `
+      <form id="editUserForm" onsubmit="editOrDeleteUser(event)">
+    <label for="selectUser">انتخاب کاربر:</label><br>
+    <select id="selectUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+        <option value="ali.rezaei">علی رضایی</option>
+        <option value="mehdi.ahmadi">مهدی احمدی</option>
+        <option value="zahra.abasi">زهرا عباسی</option>
+        <!-- کاربران دیگر را هم می‌توانی اینجا اضافه کنی -->
+    </select><br>
+
+    <label for="editFullname">نام جدید:</label><br>
+    <input type="text" id="editFullname" placeholder="مثلاً مهدی احمدی" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+    <label for="editRole">نقش جدید:</label><br>
+    <select id="editRole" style="width: 100%; padding: 0.5rem; margin-bottom: 1.5rem;">
+        <option value="">بدون تغییر</option>
+        <option value="ادمین">ادمین</option>
+        <option value="مسئول واحد">مسئول واحد</option>
+        <option value="مسئول انتقال داده">مسئول انتقال داده</option>
+    </select><br>
+
+    <button type="submit" name="action" value="edit" style="background-color: #007bff; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px;">ویرایش</button>
+    <button type="submit" name="action" value="delete" style="background-color: red; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; margin-right: 10px;">حذف</button>
+</form>
+
+      `,
+      "فعالسازی/غیرفعالسازی دسترسی": `
+      <form id="toggleAccessForm">
+  <label for="accessUser">انتخاب کاربر:</label><br>
+  <select id="accessUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+    <option value="user1">علی رضایی</option>
+    <option value="user2">مریم موسوی</option>
+    <option value="user3">سینا مرادی</option>
+  </select><br>
+
+  <button type="button" onclick="activateUser()" style="background-color: green; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; margin-left: 10px;">
+    فعال‌سازی
+  </button>
+
+  <button type="button" onclick="deactivateUser()" style="background-color: red; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px;">
+    غیرفعال‌سازی
+  </button>
+
+  <p id="accessMessage" style="margin-top: 1rem; font-weight: bold;"></p>
+</form>
+
+
+
+      `,
+      "اصلاح تصویر و اطلاعات فردی": `
+      
+      <form id="editProfileForm" onsubmit="editUserProfile(event)" style="margin-bottom: 2rem;">
+  <label for="profileUser">انتخاب کاربر:</label><br>
+  <select id="profileUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+    <option value="user1">علی رضایی</option>
+    <option value="user2">مریم موسوی</option>
+    <option value="user3">سینا مرادی</option>
+  </select><br>
+
+  <label for="personnelCode">کد پرسنلی:</label><br>
+  <input type="text" id="personnelCode" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+  <label for="fullname">نام و نام خانوادگی:</label><br>
+  <input type="text" id="fullname" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+  <label for="phone">شماره تماس:</label><br>
+  <input type="text" id="phone" style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+  <label for="editImage">تصویر جدید:</label><br>
+  <input type="file" id="editImage" accept="image/*" style="margin-bottom: 1.5rem;"><br>
+
+  <!-- دکمه ذخیره نهایی -->
+  <button type="submit" style="background-color: #28a745; color: white; padding: 0.6rem 1.5rem; border: none; border-radius: 6px;">
+    ذخیره تغییرات
+  </button>
+</form>
+
+<p id="updateMessage" style="font-weight: bold; color: green;"></p>
+
+
+      `,
+      "اصلاح شیفت": `
+      <form id="shiftEditForm" onsubmit="editUserShift(event)">
+  <label for="shiftUser">انتخاب کاربر:</label><br>
+  <select id="shiftUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+    <option value="user1">علی رضایی</option>
+    <option value="user2">مریم موسوی</option>
+    <option value="user3">سینا مرادی</option>
+  </select><br>
+
+  <label for="shiftStart">شروع شیفت:</label><br>
+  <input type="time" id="shiftStart" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;"><br>
+
+  <label for="shiftEnd">پایان شیفت:</label><br>
+  <input type="time" id="shiftEnd" required style="width: 100%; padding: 0.5rem; margin-bottom: 1.5rem;"><br>
+
+  <button type="submit" style="background-color: #007bff; color: white; padding: 0.6rem 1.5rem; border: none; border-radius: 6px;">
+    ثبت شیفت جدید
+  </button>
+</form>
+
+<p id="shiftMessage" style="font-weight: bold; color: green; margin-top: 1rem;"></p>
+
+      `,
+      "تعریف نقش مسئول انتقال داده": `
+      <form id="assignDataRoleForm" onsubmit="assignDataRole(event)">
+  <label for="roleUser">انتخاب کاربر:</label><br>
+  <select id="roleUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1.5rem;">
+    <option value="user1">علی رضایی</option>
+    <option value="user2">مریم موسوی</option>
+    <option value="user3">سینا مرادی</option>
+  </select><br>
+
+  <button type="submit" style="background-color: #17a2b8; color: white; padding: 0.6rem 1.4rem; border: none; border-radius: 6px;">
+    تعیین به عنوان مسئول انتقال داده
+  </button>
+</form>
+
+<p id="assignRoleMsg" style="font-weight: bold; color: green; margin-top: 1rem;"></p>
+
+      `,
+      "تغییر رمز عبور مسئول انتقال داده": `
+      <form id="changePasswordForm" onsubmit="changeDataRolePassword(event)">
+  <label for="passUser">کاربر مسئول انتقال داده:</label><br>
+  <select id="passUser" required style="width: 100%; padding: 0.5rem; margin-bottom: 1rem;">
+    <option value="user1">علی رضایی</option>
+    <option value="user2">مریم موسوی</option>
+    <option value="user3">سینا مرادی</option>
+  </select><br>
+
+  <label for="newPassword">رمز جدید:</label><br>
+  <input type="password" id="newPassword" placeholder="رمز جدید را وارد کنید" required
+         style="width: 100%; padding: 0.5rem; margin-bottom: 1.5rem;"><br>
+
+  <button type="submit"
+          style="background-color: #6c63ff; color: white; padding: 0.6rem 1.4rem; border: none; border-radius: 6px;">
+    تغییر رمز
+  </button>
+</form>
+
+<p id="changePassMsg" style="font-weight: bold; color: green; margin-top: 1rem;"></p>
+
+      `,
+
+      "تنظیم ساعت و تاریخ": `
+      <form id="setDateTimeForm" onsubmit="setSystemDateTime(event)">
+  <label for="systemDate">تاریخ:</label>
+  <input type="date" id="systemDate" required><br><br>
+
+  <label for="systemTime">ساعت:</label>
+  <input type="time" id="systemTime" required><br><br>
+
+  <button type="submit">تنظیم تاریخ و ساعت</button>
+</form>
+      `,
+      "حذف اطلاعات سیستم": `
+      <!-- دکمه باز کردن مودال حذف -->
+<button id="openDeleteModalBtn" 
+  style="background-color: #dc3545; color: white; padding: 0.7rem 1.3rem; border: none; border-radius: 6px; cursor: pointer;">
+  حذف اطلاعات سیستم
+</button>
+
+<!-- مودال حذف اطلاعات -->
+<div id="deleteModal" style="
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+">
+  <div style="
+    background-color: white;
+    padding: 32px 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+    font-family: Arial, sans-serif;
+    text-align: center;
+  ">
+    <h2 style="color: #dc3545; margin-top: 0;">هشدار حذف اطلاعات!</h2>
+    <p>آیا مطمئن هستید که می‌خواهید <strong>تمام اطلاعات سیستم</strong> را حذف کنید؟ این عمل <u>غیرقابل بازگشت</u> است!</p>
+    
+    <div style="margin-top: 24px; display: flex; justify-content: space-around;">
+      <button onclick="closeDeleteModal()" style="
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+      " onmouseover="this.style.backgroundColor='#5a6268'" onmouseout="this.style.backgroundColor='#6c757d'">لغو</button>
+      
+      <button id="confirmDeleteBtn" onclick="confirmDelete()" style="
+        background-color: #dc3545;
+        color: white;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+      " onmouseover="if(!this.disabled) this.style.backgroundColor='#c82333'" onmouseout="if(!this.disabled) this.style.backgroundColor='#dc3545'">تأیید حذف</button>
+    </div>
+  </div>
+</div>
+
+<!-- پیام نتیجه عملیات -->
+<p id="deleteResultMsg" style="font-weight: bold; margin-top: 16px;"></p>
+
+      `,
+      "مشاهده لاگ‌ها": `
+      <div style="max-height: 300px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; border-radius: 8px; font-family: sans-serif;">
+  <h3 style="margin-top: 0;">لاگ‌های سیستم</h3>
+  <ul id="logsList" style="list-style-type: none; padding: 0;">
+    <li>🕒 [2025-06-01 08:12] ورود کاربر ادمین</li>
+    <li>🕒 [2025-06-01 09:45] تغییر تنظیمات شبکه</li>
+    <li>🕒 [2025-06-01 10:10] حذف تصویر ناشناس</li>
+    <li>🕒 [2025-06-01 11:25] ثبت تردد جدید</li>
+    <!-- آیتم‌های بیشتر قابل افزودن هستند -->
+  </ul>
+</div>
+
+      `,
+      "تصاویر افراد ناشناس": `
+       <div style="max-height: 300px; overflow-y: auto; padding: 10px; font-family: sans-serif;">
+  <h3 style="margin-top: 0;">تصاویر افراد ناشناس</h3>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+    <div style="border: 1px solid #ddd; padding: 5px; border-radius: 8px;">
+      <img src="t2-6715-nscqlgoq.jpg" alt="Unknown Person 1" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+      <p style="font-size: 12px; text-align: center;">1404/03/12 - 08:34</p>
+    </div>
+    <div style="border: 1px solid #ddd; padding: 5px; border-radius: 8px;">
+      <img src="Personal-Photo-Editing. عکس پرسنلی با کیفیت و حرفه ای_1703693451.jpg" alt="Unknown Person 2" style="width: 100px; height: 100px; object-fit: cover; border-radius: 5px;">
+      <p style="font-size: 12px; text-align: center;">1404/03/12 - 10:20</p>
+    </div>
+    <!-- تصاویر بیشتر قابل افزودن هستند -->
+  </div>
+</div>
+
+      `,
+      "سابقه ترددها": `
+      <div style="max-height: 300px; overflow-y: auto;">
+  <h3>سابقه تردد افراد</h3>
+  <table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>نام</th>
+        <th>تاریخ</th>
+        <th>ساعت</th>
+        <th>نوع تردد</th>
+      </tr>
+    </thead>
+    <tbody id="attendanceHistory">
+      <tr><td>علی رضایی</td><td>1404/03/12</td><td>08:30</td><td>ورود</td></tr>
+      <tr><td>فاطمه یوسفی</td><td>1404/03/12</td><td>16:10</td><td>خروج</td></tr>
+    </tbody>
+  </table>
+</div>
+
+      `,
+      "تنظیم شیفت، تقویم و تعطیلات": `
+      <div id="shiftModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center">
+  <div style="background:#fff;padding:24px;border-radius:12px;width:90%;max-width:400px;font-family:sans-serif">
+    <h3 style="margin-top:0">🕒 تنظیم شیفت و تقویم</h3>
+    <form onsubmit="submitShift(event)">
+      <input type="date" id="shiftDate" style="width:100%;margin:8px 0;padding:8px">
+      <select id="shiftType" style="width:100%;margin:8px 0;padding:8px">
+        <option value="morning">صبح (8-14)</option>
+        <option value="evening">عصر (14-20)</option>
+        <option value="night">شب (20-8)</option>
+      </select>
+      <label><input type="checkbox" id="isHoliday"> روز تعطیل</label><br><br>
+      <button type="submit" style="background:#28a745;color:white;padding:8px 16px;border:none;border-radius:6px">ذخیره</button>
+      <button type="button" onclick="closeShiftModal()" style="margin-right:8px;padding:8px 16px">بستن</button>
+    </form>
+    <p id="shiftMsg" style="margin-top:12px;font-weight:bold"></p>
+  </div>
+</div>
+      `,
+      "تنظیم تعداد اصلاح ساعت": `
+      <form onsubmit="saveEditLimit(event)">
+  <label>حداکثر دفعات مجاز برای اصلاح ساعت:</label>
+  <input type="number" min="0" max="10" value="3" required>
+  <button type="submit">ذخیره</button>
+</form>
+
+      `,
+      "تنظیمات شبکه (IP/WiFi)": `
+      <!-- دکمه باز کردن مودال -->
+<button onclick="document.getElementById('networkModal').style.display='block'"
+        style="padding:10px 20px; background-color:#007bff; color:white; border:none; border-radius:5px; cursor:pointer;">
+  تنظیمات شبکه
+</button>
+
+<!-- مودال -->
+<div id="networkModal"
+     style="display:none; position:fixed; top:0; right:0; bottom:0; left:0; background-color:rgba(0,0,0,0.5); z-index:999;">
+  <div style="background-color:white; margin:10% auto; padding:20px; width:90%; max-width:400px;
+              border-radius:10px; position:relative; box-shadow:0 0 10px rgba(0,0,0,0.3); font-family:tahoma; direction:rtl;">
+
+    <!-- دکمه بستن -->
+    <span onclick="document.getElementById('networkModal').style.display='none'"
+          style="position:absolute; left:15px; top:10px; font-size:20px; cursor:pointer; color:red;">&times;</span>
+
+    <h3 style="margin-bottom:20px;">تنظیمات شبکه (IP / WiFi)</h3>
+
+    <form onsubmit="saveNetworkSettings(event)">
+      <label style="display:block; margin-bottom:5px;">IP Address:</label>
+      <input type="text" id="ipAddress" placeholder="192.168.1.100"
+             style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;">
+
+      <label style="display:block; margin-bottom:5px;">Subnet Mask:</label>
+      <input type="text" id="subnetMask" placeholder="255.255.255.0"
+             style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;">
+
+      <label style="display:block; margin-bottom:5px;">Gateway:</label>
+      <input type="text" id="gateway" placeholder="192.168.1.1"
+             style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;">
+
+      <label style="display:block; margin-bottom:5px;">SSID WiFi:</label>
+      <input type="text" id="ssid" placeholder="WiFi_Name"
+             style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #ccc; border-radius:5px;">
+
+      <label style="display:block; margin-bottom:5px;">رمز عبور WiFi:</label>
+      <input type="password" id="wifiPassword" placeholder="********"
+             style="width:100%; padding:8px; margin-bottom:20px; border:1px solid #ccc; border-radius:5px;">
+
+      <button type="submit"
+              style="width:100%; padding:10px; background-color:#28a745; color:white; border:none; border-radius:5px; font-weight:bold;">
+        ذخیره تنظیمات
+      </button>
+    </form>
+
+  </div>
+</div>
+
+      `,
+      "نوع ثبت داده افراد جدید": `
+      <form onsubmit="saveRegistrationType(event)">
+  <label>نوع ثبت داده افراد جدید:</label><br>
+  <input type="radio" name="regType" value="face" checked> تشخیص چهره<br>
+  <input type="radio" name="regType" value="card"> کارت<br>
+  <input type="radio" name="regType" value="manual"> دستی<br><br>
+  <button type="submit">ذخیره</button>
+</form>
+
+      `,
+      "تغییر رمز عبور": `
+      <form onsubmit="changePassword(event)">
+  <label>رمز عبور فعلی:</label>
+  <input type="password" required><br><br>
+  <label>رمز عبور جدید:</label>
+  <input type="password" required><br><br>
+  <label>تکرار رمز جدید:</label>
+  <input type="password" required><br><br>
+  <button type="submit">تغییر رمز</button>
+</form>
+
+      `,
+      "انتقال داده": `
+      <div>
+  <p>داده‌های تردد آماده انتقال هستند. لطفاً نوع انتقال را انتخاب کنید:</p>
+  <button onclick="exportDataToFile()">دانلود فایل</button>
+  <button onclick="sendDataToServer()">ارسال به سرور مرکزی</button>
+</div>
+
+      `,
+      "ایمپورت افراد جدید از فایل": `
+      <form onsubmit="importUsersFromFile(event)">
+  <label>بارگذاری فایل افراد جدید (CSV یا Excel):</label>
+  <input type="file" accept=".csv,.xlsx" required><br><br>
+  <button type="submit">ایمپورت</button>
+</form>
+
+      `,
+      "اصلاح ساعت تردد": `
+      <form onsubmit="event.preventDefault(); alert('ساعت تردد اصلاح شد!');">
+          <label>کد پرسنلی:<input type="text" required></label><br><br>
+          <label>تاریخ:<input type="date" required></label><br><br>
+          <label>ساعت ورود:<input type="time"></label><br><br>
+          <label>ساعت خروج:<input type="time"></label><br><br>
+          <button type="submit">ثبت تغییرات</button>
+        </form>
+      `
+    };
+  
+    roleSelect.addEventListener("change", () => {
+      panels.forEach(panel => panel.style.display = "none");
+      const role = roleSelect.value;
+      if (role) {
+        document.getElementById(role).style.display = "block";
+      }
+    });
+  
+    function openModal(title) {
+      modalTitle.textContent = title;
+      const content = modalData[title] || "<p>محتوا یافت نشد.</p>";
+      modalContent.querySelector("p")?.remove(); // حذف پاراگراف پیش‌فرض
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = content;
+      modalContent.appendChild(tempDiv);
+      modal.style.display = "flex";
+    }
+  
+    function closeModal() {
+      modal.style.display = "none";
+      // پاک‌سازی محتوا
+      const addedDiv = modalContent.querySelector("div:last-of-type");
+      if (addedDiv) addedDiv.remove();
+    }
+    
+  // بقیه کدها...
+
+  function saveNewUser(event) {
+    event.preventDefault(); // جلوگیری از رفرش شدن صفحه
+
+    const fullname = document.getElementById("fullname").value;
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const role = document.getElementById("roleSelect").value;
+
+    // نمایش اطلاعات در کنسول (می‌تونی اینجا به‌جای ذخیره، به سرور هم بفرستی)
+    console.log("کاربر جدید:", {
+      fullname,
+      username,
+      password,
+      role
+    });
+
+    alert("کاربر با موفقیت ذخیره شد.");
+    closeModal(); // بستن مودال
+    document.getElementById("newUserForm").reset(); // پاک کردن فرم
+  }
+  let userList = [
+  { username: "ali", fullname: "علی رضایی", role: "ادمین", active: true },
+  { username: "sara", fullname: "سارا محمدی", role: "مسئول واحد", active: true }
+];
+
+function populateUserSelect() {
+  const select = document.getElementById("selectUser");
+  select.innerHTML = "";
+  userList.forEach(user => {
+    const option = document.createElement("option");
+    option.value = user.username;
+    option.textContent = `${user.fullname} (${user.username})`;
+    select.appendChild(option);
+  });
+}
+
+function editOrDeleteUser(event) {
+  event.preventDefault();
+  const username = document.getElementById("selectUser").value;
+  const newName = document.getElementById("editFullname").value;
+  const newRole = document.getElementById("editRole").value;
+  const action = event.submitter.value;
+
+  const user = userList.find(u => u.username === username);
+  if (!user) return alert("کاربر پیدا نشد");
+
+  if (action === "edit") {
+    if (newName) user.fullname = newName;
+    if (newRole) user.role = newRole;
+    alert("کاربر ویرایش شد.");
+  } else if (action === "delete") {
+    userList = userList.filter(u => u.username !== username);
+    alert("کاربر حذف شد.");
+  }
+
+  closeModal();
+}
+
+function toggleUserAccess(event) {
+  event.preventDefault();
+  const username = document.getElementById("accessUser").value;
+  const user = userList.find(u => u.username === username);
+  if (!user) return alert("کاربر پیدا نشد");
+
+  user.active = !user.active;
+  alert(`دسترسی کاربر ${user.username} اکنون ${user.active ? "فعال" : "غیرفعال"} است.`);
+  closeModal();
+}
+
+function updateUserImage(event) {
+  event.preventDefault();
+  const username = document.getElementById("imageUser").value;
+  const fileInput = document.getElementById("newImage");
+  const file = fileInput.files[0];
+
+  if (!file) return alert("لطفاً یک تصویر انتخاب کنید.");
+
+  const reader = new FileReader();
+  reader.onload = function () {
+    const base64Image = reader.result;
+    const user = userList.find(u => u.username === username);
+    if (user) {
+      user.image = base64Image;
+      alert("تصویر با موفقیت ذخیره شد.");
+    }
+    closeModal();
+  };
+  reader.readAsDataURL(file);
+}
+
+function editUserProfile(event) {
+  event.preventDefault();
+  const user = document.getElementById("profileUser").value;
+  const name = document.getElementById("editFullname2").value;
+  const file = document.getElementById("editImage").files[0];
+  // logic for changing name & image
+  alert("اطلاعات فردی کاربر ویرایش شد.");
+}
+
+function editUserShift(event) {
+  event.preventDefault();
+  const user = document.getElementById("shiftUser").value;
+  const start = document.getElementById("shiftStart").value;
+  const end = document.getElementById("shiftEnd").value;
+  // logic for saving shift times
+  alert("شیفت کاربر بروزرسانی شد.");
+}
+
+function assignDataRole(event) {
+  event.preventDefault();
+  const user = document.getElementById("roleUser").value;
+  // logic to assign data role
+  alert("نقش کاربر به مسئول انتقال داده تغییر یافت.");
+}
+
+function changeDataRolePassword(event) {
+  event.preventDefault();
+  const user = document.getElementById("passUser").value;
+  const password = document.getElementById("newPassword").value;
+  // logic to update password
+  alert("رمز عبور جدید ثبت شد.");
+}
+
+function editAttendance(event) {
+  event.preventDefault();
+  const user = document.getElementById("attUser").value;
+  const oldTime = document.getElementById("oldTime").value;
+  const newTime = document.getElementById("newTime").value;
+  // save correction log
+  console.log(`Attendance for ${user} changed from ${oldTime} to ${newTime}`);
+  alert("ساعت تردد اصلاح شد و ثبت تغییر انجام شد.");
+}
+
+function setSystemDateTime(event) {
+  event.preventDefault();
+  const date = document.getElementById("systemDate").value;
+  const time = document.getElementById("systemTime").value;
+  // logic to update system time/date
+  alert(`تاریخ و ساعت تنظیم شد: ${date} ${time}`);
+}
+function openDeleteModal() {
+  // نمایش مودال (یا تغییر محتوای مودال اصلی به این محتوا)
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modal-title");
+  const modalBody = document.getElementById("modal-body");
+  
+  modalTitle.textContent = "حذف اطلاعات سیستم";
+  modalBody.innerHTML = `
+    <p>آیا مطمئن هستید که می‌خواهید تمام اطلاعات سیستم حذف شود؟ این عمل غیرقابل بازگشت است!</p>
+    <div class="modal-buttons">
+      <button class="btn-cancel" onclick="closeDeleteModal()">لغو</button>
+      <button class="btn-confirm" onclick="confirmDelete()">تأیید حذف</button>
+    </div>
+  `;
+  modal.style.display = "flex";
+}
+
+function closeDeleteModal() {
+  const modal = document.getElementById("modal");
+  modal.style.display = "none";
+}
+
+function confirmDelete() {
+  // اینجا منطق حذف اطلاعات سیستم را بنویسید
+  alert("اطلاعات سیستم با موفقیت حذف شد!");
+  closeDeleteModal();
+}
+
+// <!-- تنظیم شیفت، تقویم و تعطیلات -->
+
+function saveShiftSettings(event) {
+  event.preventDefault();
+  alert("تنظیمات شیفت ذخیره شد.");
+}
+
+function addHoliday() {
+  alert("تعطیلی جدید اضافه شد.");
+}
+// <!-- تنظیم تعداد اصلاح ساعت -->
+
+function saveEditLimit(event) {
+  event.preventDefault();
+  alert("محدودیت اصلاح ساعت ذخیره شد.");
+}
+// <!-- تنظیمات شبکه (IP/WiFi) -->
+
+function saveNetworkSettings(event) {
+  event.preventDefault();
+  alert("تنظیمات شبکه ذخیره شد.");
+}
+
+// <!-- نوع ثبت داده افراد جدید -->
+
+function saveRegistrationType(event) {
+  event.preventDefault();
+  const type = document.querySelector('input[name="regType"]:checked').value;
+  alert(`نوع ثبت افراد: ${type}`);
+}
+
+// <!-- تغییر رمز عبور -->
+function changePassword(event) {
+  event.preventDefault();
+  const newPass = event.target[1].value;
+  const repeat = event.target[2].value;
+  if (newPass !== repeat) {
+    alert("رمزهای جدید هم‌خوانی ندارند.");
+  } else {
+    alert("رمز عبور با موفقیت تغییر یافت.");
+  }
+}
+// <!-- انتقال داده -->
+
+function exportDataToFile() {
+  alert("فایل داده‌ها آماده دانلود است.");
+}
+
+function sendDataToServer() {
+  alert("داده‌ها به سرور ارسال شد.");
+}
+// <!-- ایمپورت افراد جدید از فایل -->
+
+function importUsersFromFile(event) {
+  event.preventDefault();
+  const file = event.target[0].files[0];
+  if (file) {
+    alert(`فایل ${file.name} با موفقیت بارگذاری شد.`);
+    // پردازش فایل در اینجا انجام می‌شود
+  } else {
+    alert("لطفاً یک فایل انتخاب کنید.");
+  }
+}
+//ویرایش و حذف کاربر
+
+function editOrDeleteUser(event) {
+    event.preventDefault();
+    const selectedUser = document.getElementById('selectUser').value;
+    const newName = document.getElementById('editFullname').value;
+    const newRole = document.getElementById('editRole').value;
+    const action = event.submitter.value; // 'edit' یا 'delete'
+
+    if (action === 'delete') {
+        alert(`کاربر با شناسه ${selectedUser} حذف شد.`);
+    } else if (action === 'edit') {
+        alert(`کاربر ${selectedUser} به نام ${newName || '[بدون تغییر نام]'} و نقش ${newRole || '[بدون تغییر نقش]'} ویرایش شد.`);
+    }
+}
+
+//فعالسازی و غیر فعالسازی
+  function activateUser() {
+    const userSelect = document.getElementById("accessUser");
+    const username = userSelect.options[userSelect.selectedIndex].text;
+    document.getElementById("accessMessage").innerText = `دسترسی ${username} با موفقیت فعال شد ✅`;
+    document.getElementById("accessMessage").style.color = "green";
+  }
+
+  function deactivateUser() {
+    const userSelect = document.getElementById("accessUser");
+    const username = userSelect.options[userSelect.selectedIndex].text;
+    document.getElementById("accessMessage").innerText = `دسترسی ${username} با موفقیت غیرفعال شد ❌`;
+    document.getElementById("accessMessage").style.color = "red";
+  }
+
+  //اصلاح تصویر واصلاح اطلاعات فردی
+  
+  function editUserProfile(event) {
+    event.preventDefault();
+
+    const userSelect = document.getElementById("profileUser");
+    const username = userSelect.options[userSelect.selectedIndex].text;
+
+    const personnelCode = document.getElementById("personnelCode").value;
+    const fullname = document.getElementById("fullname").value;
+    const phone = document.getElementById("phone").value;
+    const image = document.getElementById("editImage").files[0];
+
+    let message = `✅ اطلاعات کاربر "${username}" با موفقیت ذخیره شد.`;
+    if (image) {
+      message += ` تصویر جدید نیز آپلود شد.`;
+    }
+
+    document.getElementById("updateMessage").innerText = message;
+
+    // در صورت نیاز اینجا می‌تونی اطلاعات را به سرور یا localStorage ارسال کنی
+  }
+
+  //اصلاح شیفت
+  function editUserShift(event) {
+    event.preventDefault();
+
+    const userSelect = document.getElementById("shiftUser");
+    const username = userSelect.options[userSelect.selectedIndex].text;
+    const shiftStart = document.getElementById("shiftStart").value;
+    const shiftEnd = document.getElementById("shiftEnd").value;
+
+    const message = `✅ شیفت جدید برای "${username}" از ${shiftStart} تا ${shiftEnd} ثبت شد.`;
+
+    document.getElementById("shiftMessage").innerText = message;
+
+    // اینجا در صورت نیاز می‌تونی داده‌ها رو به سرور یا localStorage بفرستی
+  }
+
+  //تعریف نقش مسئول انتقال داده
+  function assignDataRole(event) {
+    event.preventDefault();
+
+    const select = document.getElementById("roleUser");
+    const username = select.options[select.selectedIndex].text;
+
+    // نمایش پیام موفقیت
+    document.getElementById("assignRoleMsg").innerText =
+      `✅ نقش "مسئول انتقال داده" با موفقیت به "${username}" اختصاص داده شد.`;
+
+    // در صورت نیاز، اینجا می‌تونی نقش را در دیتابیس، localStorage یا سرور ذخیره کنی
+  }
+  
+  //تغییر رمز عبور مسئول انتقال داده
+  function changeDataRolePassword(event) {
+    event.preventDefault();
+
+    const userSelect = document.getElementById("passUser");
+    const username = userSelect.options[userSelect.selectedIndex].text;
+    const newPassword = document.getElementById("newPassword").value;
+
+    if (newPassword.length < 6) {
+      alert("رمز عبور باید حداقل ۶ کاراکتر باشد!");
+      return;
+    }
+
+    // اینجا می‌تونی رمز جدید را به دیتابیس یا سرور ارسال کنی
+    // مثال: savePasswordToServer(userId, newPassword);
+
+    document.getElementById("changePassMsg").innerText =
+      `✅ رمز عبور کاربر "${username}" با موفقیت تغییر یافت.`;
+
+    // پاک کردن فرم
+    document.getElementById("changePasswordForm").reset();
+  }
+
+
+  //حذف اطلاعات سیستم
+  // باز کردن مودال
+  document.getElementById('openDeleteModalBtn').addEventListener('click', () => {
+    const modal = document.getElementById('deleteModal');
+    modal.style.display = 'flex';
+    document.getElementById('deleteResultMsg').innerText = '';
+    document.getElementById('confirmDeleteBtn').disabled = false;
+    document.getElementById('confirmDeleteBtn').style.cursor = 'pointer';
+    document.getElementById('confirmDeleteBtn').style.backgroundColor = '#dc3545';
+  });
+
+  // بستن مودال
+  function closeDeleteModal() {
+    document.getElementById('deleteModal').style.display = 'none';
+  }
+
+  // عملیات حذف اطلاعات سیستم
+  function confirmDelete() {
+    const confirmBtn = document.getElementById('confirmDeleteBtn');
+    confirmBtn.disabled = true;
+    confirmBtn.style.cursor = 'not-allowed';
+    confirmBtn.style.backgroundColor = '#a71d2a';
+
+    setTimeout(() => {
+      closeDeleteModal();
+      const msg = document.getElementById('deleteResultMsg');
+      msg.style.color = '#28a745';
+      msg.innerText = '✅ اطلاعات سیستم با موفقیت حذف شد.';
+    }, 1500);
+  }
+
+  // بستن مودال با کلیک روی پس‌زمینه
+  window.onclick = function(event) {
+    const modal = document.getElementById('deleteModal');
+    if (event.target === modal) {
+      closeDeleteModal();
+    }
+  }
+//تنظیم شیفت، تقویم و تعطیلات 
+function openShiftModal() {
+  document.getElementById('shiftModal').style.display = 'flex';
+  document.getElementById('shiftMsg').innerText = '';
+}
+
+function closeShiftModal() {
+  document.getElementById('shiftModal').style.display = 'none';
+}
+
+function submitShift(e) {
+  e.preventDefault();
+  const date = document.getElementById('shiftDate').value;
+  const shift = document.getElementById('shiftType').value;
+  const isHoliday = document.getElementById('isHoliday').checked;
+  const msg = document.getElementById('shiftMsg');
+
+  if (!date) {
+    msg.style.color = 'red';
+    msg.innerText = 'لطفاً تاریخ را وارد کنید.';
+    return;
+  }
+
+  const readableDate = new Date(date).toLocaleDateString('fa-IR');
+  msg.style.color = '#28a745';
+  msg.innerText = isHoliday
+    ? `📅 ${readableDate} روز تعطیل است.`
+    : `📅 ${readableDate} - ${{
+        morning: "شیفت صبح",
+        evening: "شیفت عصر",
+        night: "شیفت شب"
+      }[shift]} تنظیم شد.`;
+}
+
+// بستن مودال با کلیک بیرون از آن
+window.addEventListener('click', e => {
+  if (e.target.id === 'shiftModal') closeShiftModal();
+});
+
+//تنظیمات شبکه
+
+  </script>
+  
+</body>
+</html>

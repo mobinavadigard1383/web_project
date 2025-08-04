@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حساب کاربری</title>
+  
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #b5b3f5;
+    }
+
+    header {
+      text-align: right;
+      padding: 20px;
+      background-color: #007bff;
+      color: white;
+      font-size: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px;
+      flex-direction: row-reverse; /* تغییر جهت چیدمان */
+    }
+
+    .form-section, .profile-section {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 48%;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #746a6a;
+      border-radius: 5px;
+    }
+
+    .profile-section img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    
+
+    .profile-section .name,
+    .profile-section .company,
+    .profile-section .role {
+      text-align: center;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+
+    .profile-section .role {
+      color: gray;
+    }
+
+    @media (max-width: 768px) {
+  .container {
+    flex-direction: column-reverse; /* چیدمان ستونی */
+    align-items: center; /* وسط‌چینی در حالت موبایل */
+  }
+
+  .form-section, .profile-section {
+    width: 90% !important; /* پهنای یکسان و مناسب برای موبایل */
+    margin: 10px 0 !important; /* فاصله بین دو بخش */
+  }
+}
+
+
+.form-section {
+  width: 350px;
+  margin-left: 100px;
+}
+
+.profile-section {
+  width: 250px;
+  margin-right: 150px;
+}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    حساب کاربری<br>
+    <a href="MainPage.html" style="text-decoration: none;font-size: small;color: rgb(13, 6, 22);">بازگشت به صفحه اصلی </a>
+  </header>
+
+  <div class="container">
+    <!-- فرم - حالا در سمت چپ -->
+    <div class="form-section" >
+      <div style="color: #362050;">تنظیمات عمومی</div>
+     <form id="myForm"> <label for="username">نام کاربری</label>
+      <input type="text" id="username" name="username" style="width: 300px;">
+
+      <label for="email">ایمیل</label>
+      <input type="email" id="email" name="email" style="width: 300px;">
+
+      <label for="password">رمز عبور</label>
+      <input type="password" id="password" name="password" style="width: 300px;">
+<br>
+<br>
+      <button type="submit" style="margin-right: 250px; font-weight: bold; color: white; background-color: #362050;">ثبت اطلاعات</button>
+    <div id="message" class="message" ></div>
+    </form>
+     
+    </div>
+ 
+
+    <!-- پروفایل - حالا در سمت راست -->
+    <div class="profile-section">
+      <img src="image/personn.png" alt="User Photo">
+      <div style="text-align: center;" >علیرضاصادقی   </div><hr>
+      
+     <div class="company">
+        <span style="margin-left: 100px;" >شرکت    </span>
+         <span  > بهارسامانه   </span><hr>
+      </div>
+     
+  
+      <div class="company">
+        <span style="margin-left: 120px;">نقش    </span>
+         <span  >ادمین    </span><hr>
+      </div>
+     
+  </div>
+
+
+  <script>
+  document.getElementById('myForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // جلوگیری از ارسال فرم به صورت پیش‌فرض
+
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const messageDiv = document.getElementById('message');
+
+    if (!username || !email || !password) {
+      messageDiv.textContent = "لطفا تمام فیلدها را پر کنید.";
+      messageDiv.style.color = "red";
+      return false;
+    }
+
+    messageDiv.textContent = "اطلاعات با موفقیت ثبت شد.";
+    messageDiv.style.color = "green";
+
+    // در صورت نیاز اینجا می‌توانید اطلاعات را ارسال کنید یا کار دیگری انجام دهید
+
+    return true;
+  });
+</script>
+
+
+
+  
+
+</body>
+</html>

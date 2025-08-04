@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ثبت و ویرایش اطلاعات فرد</title>
+<style>
+  body {
+    font-family: "Tahoma", sans-serif;
+    direction: rtl;
+    padding: 20px;
+    background: #f5f5f5;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  form {
+    background: white;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px #ccc;
+  }
+  label {
+    display: block;
+    margin: 10px 0 5px;
+  }
+  input[type="text"],
+  input[type="file"],
+  select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+  }
+  .btn {
+    margin-top: 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+  }
+  .btn:hover {
+    background: #0056b3;
+  }
+  .message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  .error {
+    background: #f8d7da;
+    color: #842029;
+  }
+  .success {
+    background: #d1e7dd;
+    color: #0f5132;
+  }
+  .hidden {
+    display: none;
+  }
+  .image-preview {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  .image-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<h2>ثبت و ویرایش اطلاعات فرد
+  <br>
+  <a href="MainPage.html" style="color: #030000; font-size: small; text-decoration: none;">صفحه اصلی</a>
+</h2>
+
+<form id="employeeForm">
+  <label for="empId">کد شناسه کاربر:</label>
+  <input type="text" id="empId" name="empId" required />
+
+  <label for="firstName">نام:</label>
+  <input type="text" id="firstName" name="firstName" required />
+
+  <label for="lastName">نام خانوادگی:</label>
+  <input type="text" id="lastName" name="lastName" required />
+
+  <label for="nationalId">کد ملی:</label>
+  <input type="text" id="nationalId" name="nationalId" required />
+
+  <label for="role">دسترسی:</label>
+  <select id="role" name="role" multiple>
+    <option value="admin">ادمین</option>
+    <option value="unitManager">مسئول واحد</option>
+    <option value="dataTransferManager">مسئول انتقال دیتا</option>
+  </select>
+
+  <label for="locationAccess">دسترسی به محل مورد نظر:</label>
+  <input type="text" id="locationAccess" name="locationAccess" placeholder="نام محل" />
+
+  <label>ثبت 3 تصویر:</label>
+  <input type="file" id="img1" accept="image/*" required />
+  <input type="file" id="img2" accept="image/*" required />
+  <input type="file" id="img3" accept="image/*" required />
+
+  <div class="image-preview" id="imagePreview"></div>
+
+  <button type="submit" class="btn">ثبت اطلاعات</button>
+</form>
+
+<div id="message" class="message hidden"></div>
+
+<script>
+  // داده‌های فرضی ثبت شده (شبیه DB)
+  const employees = [
+    // نمونه اولیه
+    { empId: "1001", nationalId: "1234567890", firstName: "علی", lastName: "رضایی" },
+    { empId: "1002", nationalId: "0987654321", firstName: "سارا", lastName: "محمدی" }
+  ];
+
+  const form = document.getElementById("employeeForm");
+  const messageDiv = document.getElementById("message");
+  const empIdInput = document.getElementById("empId");
+  const nationalIdInput = document.getElementById("nationalId");
+  const firstNameInput = document.getElementById("firstName");
+  const lastNameInput = document.getElementById("lastName");
+  const roleSelect = document.getElementById("role");
+  const locationInput = document.getElementById("locationAccess");
+
+  // برای نمایش پیش‌نمایش تصاویر
+  const imagePreview = document.getElementById("imagePreview");
+  const imgInputs = [document.getElementById("img1"), document.getElementById("img2"), document.getElementById("img3")];
+  imgInputs.forEach(input => {
+    input.addEventListener("change", () => {
+      imagePreview.innerHTML = "";
+      imgInputs.forEach(i => {
+        if (i.files && i.files[0]) {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(i.files[0]);
+          imagePreview.appendChild(img);
+        }
+      });
+    });
+  });
+
+  // تابع نمایش پیام
+  function showMessage(text, isError = false) {
+    messageDiv.textContent = text;
+    messageDiv.classList.remove("hidden", "error", "success");
+    messageDiv.classList.add(isError ? "error" : "success");
+  }
+
+  // بررسی تکراری بودن کد ملی و شناسه
+  function checkDuplicate(empId, nationalId) {
+    const empById = employees.find(emp => emp.empId === empId);
+    const empByNational = employees.find(emp => emp.nationalId === nationalId);
+
+    if (empById && empByNational && empById.empId === empById.empId && empById.nationalId === empByNational.nationalId) {
+      // هر دو تکراری با هم
+      return { type: "both", employee: empById };
+    }
+    if (empById) {
+      return { type: "empId", employee: empById };
+    }
+    if (empByNational) {
+      return { type: "nationalId", employee: empByNational };
+    }
+    return { type: "none" };
+  }
+
+  // فعال/غیرفعال کردن فیلدها برای ویرایش
+  function toggleEditing(enable) {
+    firstNameInput.disabled = !enable;
+    lastNameInput.disabled = !enable;
+    roleSelect.disabled = !enable;
+    locationInput.disabled = !enable;
+    imgInputs.forEach(i => i.disabled = !enable);
+  }
+
+  // حالت پیش‌فرض: همه فعال
+  toggleEditing(true);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const empId = empIdInput.value.trim();
+    const nationalId = nationalIdInput.value.trim();
+    const firstName = firstNameInput.value.trim();
+    const lastName = lastNameInput.value.trim();
+    const roles = Array.from(roleSelect.selectedOptions).map(opt => opt.value);
+    const locationAccess = locationInput.value.trim();
+
+    if (empId === "" || nationalId === "" || firstName === "" || lastName === "") {
+      showMessage("لطفا همه فیلدهای ضروری را پر کنید.", true);
+      return;
+    }
+
+    // بررسی تصاویر انتخاب شده
+    if (imgInputs.some(i => !i.files[0])) {
+      showMessage("لطفا هر ۳ تصویر را بارگذاری کنید.", true);
+      return;
+    }
+
+    // بررسی تکراری بودن
+    const check = checkDuplicate(empId, nationalId);
+
+    if (check.type === "both") {
+      // شناسه و کد ملی هر دو تکراری: اجازه ویرایش میدهیم؟
+      if (confirm("فردی با این شناسه و کد ملی وجود دارد. آیا می‌خواهید اطلاعات را ویرایش کنید؟")) {
+        toggleEditing(true);
+        showMessage("لطفا اطلاعات را ویرایش و دوباره ثبت کنید.");
+        // پرکردن فرم با اطلاعات موجود
+        firstNameInput.value = check.employee.firstName;
+        lastNameInput.value = check.employee.lastName;
+        // فرضا دسترسی‌ها و محل را می‌توان اینجا اضافه کرد اگر ذخیره داشتیم
+      } else {
+        showMessage("ویرایش لغو شد.", true);
+      }
+      return;
+    }
+
+    if (check.type === "empId") {
+      showMessage("کد شناسه تکراری است و امکان ثبت وجود ندارد.", true);
+      return;
+    }
+
+    if (check.type === "nationalId") {
+      showMessage("کد ملی تکراری است و امکان ثبت فرد با شناسه متفاوت وجود ندارد.", true);
+      return;
+    }
+
+    if (check.type === "none") {
+      // ثبت جدید
+
+      // ثبت داده‌ها در آرایه employees (شبیه DB)
+      employees.push({
+        empId,
+        nationalId,
+        firstName,
+        lastName,
+        roles,
+        locationAccess,
+        registerDate: new Date().toLocaleString(),
+        // تصاویر قابل ذخیره نیستند در این نمونه
+      });
+
+      showMessage("ثبت با موفقیت انجام شد.");
+      form.reset();
+      imagePreview.innerHTML = "";
+      toggleEditing(true);
+    }
+  });
+
+</script>
+
+</body>
+</html>
